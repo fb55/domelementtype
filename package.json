@@ -39,24 +39,20 @@
         "node": ">=20.19.0"
     },
     "scripts": {
-        "build": "tsc",
-        "format": "npm run format:es && npm run format:biome",
+        "build": "tsc -p tsconfig.build.json",
+        "format": "npm run lint:ox -- --fix && npm run format:biome",
         "format:biome": "biome check --write .",
-        "format:es": "npm run lint:es -- --fix",
-        "lint": "npm run lint:es && npm run lint:ts && npm run lint:biome",
+        "lint": "npm run lint:ox && npm run lint:ts && npm run lint:biome",
         "lint:biome": "biome check .",
-        "lint:es": "eslint .",
-        "lint:ts": "tsc --noEmit",
+        "lint:ox": "oxlint",
+        "lint:ts": "tsc",
         "prepare": "npm run build",
         "test": "npm run lint"
     },
     "devDependencies": {
         "@biomejs/biome": "^2.4.4",
-        "@eslint/compat": "^2.0.2",
-        "@feedic/eslint-config": "^0.2.3",
-        "eslint": "^10.0.1",
-        "eslint-config-biome": "^2.1.3",
-        "typescript": "^5.7.2",
-        "typescript-eslint": "^8.56.0"
+        "oxlint": "^1.99.0",
+        "oxlint-tsgolint": "^7.1.2000",
+        "typescript": "^5.7.2"
     }
 }
