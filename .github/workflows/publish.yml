@@ -37,7 +37,7 @@ jobs:
                   '
 
             - name: Publish package to JSR
-              run: npx jsr publish
+              run: npm run publish:jsr
 
             - name: Publish package to npm
               run: npm publish --provenance --access public
