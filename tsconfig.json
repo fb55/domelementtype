@@ -7,7 +7,7 @@
         "declarationMap": true,
         "sourceMap": true,
         "noEmit": true,
-        "types": [],
+        "types": ["node"],
         "skipLibCheck": true,
 
         "strict": true,
