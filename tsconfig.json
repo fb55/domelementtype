@@ -8,14 +8,20 @@
         "sourceMap": true,
         "noEmit": true,
         "types": [],
+        "skipLibCheck": true,
 
         "strict": true,
 
+        "exactOptionalPropertyTypes": true,
+        "forceConsistentCasingInFileNames": true,
         "isolatedModules": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noPropertyAccessFromIndexSignature": true,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
-        "noImplicitReturns": true,
-        "noFallthroughCasesInSwitch": true
+        "resolveJsonModule": true
     },
     "include": ["src", "*.config.ts"]
 }
