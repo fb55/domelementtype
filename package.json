@@ -32,7 +32,8 @@
         ".": {
             "types": "./dist/index.d.ts",
             "default": "./dist/index.js"
-        }
+        },
+        "./package.json": "./package.json"
     },
     "scripts": {
         "build": "tsc -p tsconfig.build.json",
@@ -42,13 +43,16 @@
         "lint:ox": "oxlint",
         "lint:ts": "tsc",
         "prepare": "npm run build",
+        "publish:jsr": "jsr publish",
         "test": "npm run lint"
     },
     "devDependencies": {
+        "@types/node": "^26.6.12",
+        "jsr": "0.16.1",
         "oxfmt": "^0.84.0",
         "oxlint": "^1.99.0",
         "oxlint-tsgolint": "^7.1.2000",
-        "typescript": "^5.7.2"
+        "typescript": "~7.1.2"
     },
     "engines": {
         "node": ">=20.19.0"
