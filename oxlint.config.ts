@@ -125,7 +125,7 @@ export default defineConfig({
         ],
 
         // Opt in to individual restriction rules.
-        "class-methods-use-this": ["error", { ignoreOverrideMethods: true }],
+        "class-methods-use-this": "error",
         complexity: "error",
         "import/no-default-export": "error",
         "import/no-relative-parent-imports": "error",
