@@ -1,3 +1,4 @@
+// oxlint-disable-next-line import/no-nodejs-modules -- The configuration runs in Node.js.
 import { builtinModules } from "node:module";
 
 import { defineConfig } from "oxlint";
@@ -42,6 +43,7 @@ function off(...rules: readonly string[]): Record<string, "off"> {
     return Object.fromEntries(rules.map((rule) => [rule, "off"]));
 }
 
+// oxlint-disable-next-line import/no-default-export -- Oxlint reads the default export.
 export default defineConfig({
     plugins: [
         "eslint",
@@ -205,9 +207,7 @@ export default defineConfig({
             "error",
             { max: 500, skipBlankLines: true, skipComments: true },
         ],
-        // On for published files below. Configuration runs in Node.
-        ...off("import/no-nodejs-modules"),
-        // Use the type-aware rule so returning an existing promise also counts.
+        // The type-aware rule below also accepts functions that return a promise.
         "require-await": "off",
         "typescript/require-await": "error",
         // The public API is named exports, declared where they are defined (11 exports).
@@ -229,7 +229,6 @@ export default defineConfig({
             files: ["src/**/*.ts"],
             excludeFiles: ["**/*.spec.ts"],
             rules: {
-                "import/no-nodejs-modules": "error",
                 "node/no-top-level-await": "error",
                 "no-restricted-imports": [
                     "error",
@@ -246,18 +245,9 @@ export default defineConfig({
             },
         },
         {
-            files: ["src/index.ts"],
-            // Keep the published parameter type of isTag.
-            rules: off("typescript/prefer-readonly-parameter-types"),
-        },
-        {
             files: ["*.config.ts"],
-            rules: off(
-                // Rules and options are grouped by topic, not sorted.
-                "sort-keys",
-                // Oxlint and oxfmt read the default export.
-                "import/no-default-export",
-            ),
+            // Rules and options are grouped by topic, not sorted.
+            rules: off("sort-keys"),
         },
     ],
 });

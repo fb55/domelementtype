@@ -26,6 +26,7 @@ export enum ElementType {
  * @param element.type - Node type discriminator to check.
  * @returns Whether the element is a tag.
  */
+// oxlint-disable-next-line typescript/prefer-readonly-parameter-types -- `readonly` would change the published type.
 export function isTag(element: { type: ElementType }): boolean {
     return (
         element.type === ElementType.Tag ||
